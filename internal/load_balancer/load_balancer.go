@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"net/http"
+	"time"
 )
 
 type Server struct {
@@ -14,6 +15,8 @@ func (s *Server) start() {
 		fmt.Fprint(w, "Hello from the server (load balancer)")
 	})
 
+	fmt.Printf("Server running on port %d...\n", s.port)
+	time.Sleep(100 * time.Millisecond)
 	http.ListenAndServe(fmt.Sprintf(":%d", s.port), nil)
 }
 
